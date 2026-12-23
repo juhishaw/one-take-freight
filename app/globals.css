@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+}
+
+html { background: var(--ink); color: var(--paper); scroll-padding-top: 6rem; }
+#quote { scroll-margin-top: -6rem; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px; box-shadow: 0 0 0 4px var(--ink); }
+
+/* ---- type ---- */
+.headline {
+  font-stretch: 62%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.84;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.label {
+  font-variant-caps: all-small-caps;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: 0.055em;
+  font-weight: 550;
+}
+.figure { font-stretch: 75%; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+
+/* ---- film ---- */
+.film-layer { position: absolute; inset: 0; transition: opacity var(--crossfade) linear; }
+.film-layer > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus-x, 50%) 50%; }
+.film-layer video { opacity: 0; }
+.film-layer video[data-ready="true"] { opacity: 1; }
+/*
+ * Rule: wherever text sits, the scrims reach at least 0.6. That keeps white text
+ * above 4.5:1 even over a near-white frame, so new clips can't break it.
+ */
+.scrim-header { background: linear-gradient(180deg, rgb(6 18 22 / 0.64) 0%, rgb(6 18 22 / 0.62) 9%, transparent 22%); }
+.scrim-rail { background: linear-gradient(270deg, rgb(6 18 22 / 0.7) 0%, rgb(6 18 22 / 0.62) 12%, transparent 26%); }
+.scrim-ends { background: linear-gradient(180deg, rgb(6 18 22 / 0.72) 0%, rgb(6 18 22 / 0.62) 48%, transparent 64%, transparent 72%, rgb(6 18 22 / 0.64) 84%); }
+.scrim-left { background: linear-gradient(90deg, rgb(6 18 22 / 0.74) 0%, rgb(6 18 22 / 0.62) 34%, transparent 62%); }
+.scrim-bottom { background: linear-gradient(0deg, rgb(6 18 22 / 0.86) 0%, rgb(6 18 22 / 0.62) 44%, transparent 68%); }
+@media (max-width: 767px) {
+  .scrim-rail { display: none; }
+  .scrim-header { background: linear-gradient(180deg, rgb(6 18 22 / 0.66) 0%, rgb(6 18 22 / 0.62) 14%, transparent 28%); }
+  .scrim-left { background: linear-gradient(180deg, rgb(6 18 22 / 0.74) 0%, rgb(6 18 22 / 0.62) 50%, transparent 62%, transparent 68%, rgb(6 18 22 / 0.64) 74%); }
+}
+
+/* Once the form reaches the header, the header turns solid. */
+[data-past="true"] .site-header { background: var(--ink); }
+@media (max-width: 767px) { [data-past="true"] .rail { visibility: hidden; } }
+
+/* ---- chapters: --in is written every frame by the engine ---- */
+.chapter { position: absolute; inset: 0; opacity: var(--in, 0); pointer-events: none; }
+.chapter[data-live="true"] a { pointer-events: auto; }
+.chapter-pad { padding: 7.75rem 1.25rem 1.75rem; }
+@media (min-width: 768px) { .chapter-pad { padding: 6.5rem 9.5rem 2.5rem 2.5rem; } }
+
+/* Short screens and heavy zoom: drop the instruments, keep the words. */
+@media (max-height: 520px) {
+  .hud, .rail { display: none !important; }
+  .chapter-pad { padding-top: 4.25rem; padding-bottom: 1rem; }
+}
+
+/* ---- form ---- */
+.field { border: 0; border-bottom: 1px solid rgb(255 255 255 / 0.62); background: transparent; width: 100%; padding: 0.6rem 0; font-size: 1.375rem; font-weight: 500; color: var(--paper); color-scheme: dark; border-radius: 0; min-height: 3rem; }
+.field::placeholder { color: rgb(255 255 255 / 0.66); }
+.field:hover { border-bottom-color: var(--paper); }
+.field:focus { outline: none; border-bottom-color: var(--accent); box-shadow: 0 2px 0 var(--accent); }
+.field[aria-invalid="true"] { border-bottom-color: #ffb4a0; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.6rem; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 1.125rem; border-radius: 2px; transition: background-color 160ms; }
+.button:hover { background: var(--paper); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

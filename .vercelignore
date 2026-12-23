@@ -1,0 +1,7 @@
+media
+.claude
+.next
+node_modules
+*.tsbuildinfo
+.env
+.env.*
